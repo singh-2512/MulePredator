@@ -3,7 +3,7 @@
 **Scores each UPI transaction on graph, device and weak-cryptography signals, and escalates only
 when independent engines agree, with a live triage console for analysts.**
 
-Team project by [Viren](https://github.com/Anonymous2512) and [CandyButcher27](https://github.com/CandyButcher27).
+Team project by [Viren](https://github.com/singh-2512) and [CandyButcher27](https://github.com/CandyButcher27).
 Viren built the synthetic data generator, the graph, cyber, quantum-risk and fusion engines, the
 first version of the real-time scorer, API and dashboard, and the one-command setup. CandyButcher27
 added the `/feed` endpoint, real mule-cluster details in the scorer, the "Smart Bypass" rule for
@@ -66,7 +66,7 @@ Follow these steps to generate the data, warm up the engines, and start the live
 
 ```bash
 # 1. Clone the repository and enter the directory
-git clone https://github.com/Anonymous2512/MulePredator.git
+git clone https://github.com/singh-2512/MulePredator.git
 cd MulePredator
 
 # 2. Create a virtual environment
