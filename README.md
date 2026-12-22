@@ -1,12 +1,19 @@
-# MulePredator 🦅
+# MulePredator: real-time UPI fraud detection
 
-Real-Time UPI Fraud Intelligence & SOC Console
+**Scores each UPI transaction on graph, device and weak-cryptography signals, and escalates only
+when independent engines agree, with a live triage console for analysts.**
 
-MulePredator is a high-performance fraud detection pipeline and Security Operations Center (SOC) console. It identifies complex money-laundering operations (like mule networks and smurfing rings) by employing a **multi-signal convergence thesis**.
+Team project by [Viren](https://github.com/Anonymous2512) and [CandyButcher27](https://github.com/CandyButcher27).
+Viren built the synthetic data generator, the graph, cyber, quantum-risk and fusion engines, the
+first version of the real-time scorer, API and dashboard, and the one-command setup. CandyButcher27
+added the `/feed` endpoint, real mule-cluster details in the scorer, the "Smart Bypass" rule for
+critical single-engine alerts, and the dashboard's filters, cluster view and themes.
+
+MulePredator is a fraud detection pipeline and Security Operations Center (SOC) console. It identifies complex money-laundering operations (like mule networks and smurfing rings) by employing a **multi-signal convergence thesis**.
 
 Rather than overwhelming analysts with single-point anomalies, MulePredator evaluates transactions across three distinct axes — **Graph/Network**, **Cyber/Device**, and **Quantum Risk** — and only escalates alerts when multiple independent engines agree.
 
-## 🏗️ Project Architecture
+## Project Architecture
 
 The system splits into an **offline/batch** half and an **online/real-time**
 half: slow graph intelligence is precomputed periodically and cached, while
@@ -26,7 +33,7 @@ computed live.
 - **Fusion Engine:** The convergence layer that promotes multi-signal
   threats to High Priority alerts.
 - **FastAPI Backend** (`api/`, online): `realtime_scorer.py` scores a
-  transaction in `< 100ms` by combining the cached graph score with
+  transaction in about 0.01 ms (p50, in-process, measured on a 50k-transaction replay) by combining the cached graph score with
   live-computed cyber/quantum signals and per-account rolling state
   (in-process, not yet Redis-backed). `main.py` exposes it over HTTP:
   `/score` (single transaction, includes `cluster_details` when the
@@ -40,14 +47,12 @@ computed live.
   the setup steps below launch) plus a bundler-friendly `.jsx` twin kept in
   sync by hand.
 
-See [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md) for a deeper walkthrough of
-each piece and ideas for what to build next, and [`CLAUDE.md`](CLAUDE.md)
-for repo-specific gotchas (offline/online threshold duplication, the
-html/jsx sync requirement, etc).
+See [`api/README.md`](api/README.md) for the offline/online split in detail and the measured
+latency, throughput and batch/real-time agreement.
 
 ---
 
-## 🚀 Local Setup & Installation Guide
+## Local Setup & Installation Guide
 
 Follow these steps to generate the data, warm up the engines, and start the live console.
 
@@ -99,7 +104,7 @@ SUCCESS
 
 ### Step 3: Launch the Live Demo Services
 
-#### 🖥️ 3A. Start the FastAPI Server
+#### 3A. Start the FastAPI Server
 
 ```powershell
 uvicorn main:app --app-dir api --port 8000
@@ -107,7 +112,7 @@ uvicorn main:app --app-dir api --port 8000
 
 _(Leave this terminal open. The server is ready when it says `Uvicorn running on http://127.0.0.1:8000`)_
 
-#### 📡 3B. Start the Transaction Replayer
+#### 3B. Start the Transaction Replayer
 
 Open a **second terminal window**, activate the virtual environment again, and run:
 
@@ -136,7 +141,7 @@ cluster (collector + senders) rendered in the Network panel.
 
 ---
 
-## 🛠️ API Documentation
+## API Documentation
 
 Once the server is running (Step 3A), view the interactive API docs at
 **http://127.0.0.1:8000/docs**.
